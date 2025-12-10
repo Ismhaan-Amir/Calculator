@@ -1,0 +1,141 @@
+/* GitHub-inspired color palette */
+:root {
+    --bg-color: #dce7f5;            
+  --container-color: #f4f7fc;  
+  --number-btn: #7A3EF0;      
+  --operation-btn: #FF4FA3;   
+  --equal-btn: #FF4FA3;       
+  --clear-btn: #FF4FA3;       
+  --text-color: #000000;      
+}
+
+
+
+/* Body  */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: var(--text-color);
+}
+
+/* Calculator container */
+.calculator {
+    background-color: var(--container-color);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    width: 320px;
+    max-width: 90vw;
+    transition: box-shadow 0.3s ease;
+
+}
+
+.calculator:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* Display */
+.display {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 2rem;
+    text-align: right;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    min-height: 50px;
+    overflow-x: auto;
+    word-wrap: break-word;
+}
+
+/* Button  */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    background-color: var(--number-btn);
+    color: var(--text-color);
+    border: none;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn.operation {
+    background-color: var(--operation-btn);
+}
+
+.btn.equal {
+    background-color: var(--equal-btn);
+    grid-column: span 1; 
+}
+
+
+.btn.clear, .btn.backspace {
+    background-color: var(--clear-btn);
+}
+
+
+.btn.zero {
+    grid-column: span 2;
+}
+
+/* Responsive  */
+@media (max-width: 600px) {
+    .calculator {
+        width: 280px;
+        padding: 15px;
+    }
+    
+    .display {
+        font-size: 1.8rem;
+        padding: 12px;
+    }
+    
+    .btn {
+        font-size: 1.3rem;
+        padding: 12px;
+    }
+    
+    .buttons {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+    
+    .btn.zero {
+        grid-column: span 2;
+    }
+    
+    .btn.equal {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 400px) {
+    .buttons {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+    
+    .btn.zero {
+        grid-column: span 1;
+    }
+    
+    .btn.equal {
+        grid-column: span 3;
+    }
+}
